@@ -1,0 +1,34 @@
+# NAME: Carrier
+# AUTHOR: genguzzz
+# REPO: https://github.com/genguzzz/proxy-rules
+# DESC: US SIM / eSIM vendors and Wi-Fi Calling hosts that maintained lists
+#       (itsCheney USCarrier, HenryChiao wificalling-us, v2fly geosite) don't cover.
+#       Used together with those lists; route to a residential-IP policy.
+# FORMAT: classical RULE-SET without policy (Surge / Clash / Mihomo / Stash / Loon / Shadowrocket).
+
+# RedPocket (GSMA=AT&T, GSMT=T-Mobile, CDMA=Verizon)
+DOMAIN-SUFFIX,goredpocket.com
+DOMAIN-SUFFIX,redpocketmobile.com
+# RedPocket Wi-Fi Calling ePDG: AT&T (mnc410) / mnc280, Verizon
+DOMAIN-SUFFIX,epdg.epc.mnc410.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,epdg.epc.mnc280.mcc310.pub.3gppnetwork.org
+DOMAIN,wo.vzwwo.com
+
+# Ultra Mobile / PayGo
+DOMAIN-SUFFIX,ultra.me
+
+# Saily
+DOMAIN-SUFFIX,saily.com
+
+# Lycamobile
+DOMAIN-SUFFIX,lycamobile.com
+DOMAIN-SUFFIX,lycamobile.us
+DOMAIN-SUFFIX,lycamobile.co.uk
+
+# Other eSIM vendors
+DOMAIN-SUFFIX,airalo.com
+DOMAIN-SUFFIX,holafly.com
+DOMAIN-SUFFIX,getnomad.app
+DOMAIN-SUFFIX,nomadesim.com
+DOMAIN-SUFFIX,ubigi.com
+DOMAIN-SUFFIX,ubigi.me
