@@ -1,31 +1,81 @@
 # NAME: Carrier
 # AUTHOR: genguzzz
 # REPO: https://github.com/genguzzz/proxy-rules
-# DESC: US SIM / eSIM vendors and Wi-Fi Calling hosts that maintained lists
-#       (itsCheney USCarrier, HenryChiao wificalling-us, v2fly geosite) don't cover.
-#       Used together with those lists; route to a residential-IP policy.
+# DESC: US carriers, SIM / eSIM vendors and Wi-Fi Calling (ePDG / IMS) hosts. Route to a residential-IP policy.
 # FORMAT: classical RULE-SET without policy (Surge / Clash / Mihomo / Stash / Loon / Shadowrocket).
+# SOURCES (merged, deduplicated, then maintained here):
+#   - itsCheney/StashConfig RuleSet/USCarrier.list (US carrier & MVNO websites)
+#   - HenryChiao/the_clash_ruleset wificalling-us.list (GPL-3.0; optimizely.com removed: unrelated SaaS)
+#   - own additions (RedPocket, eSIM vendors, extra ePDG hosts)
 
-# RedPocket (GSMA=AT&T, GSMT=T-Mobile, CDMA=Verizon)
-DOMAIN-SUFFIX,goredpocket.com
-DOMAIN-SUFFIX,redpocketmobile.com
-# RedPocket Wi-Fi Calling ePDG: AT&T (mnc410) / mnc280, Verizon
+# Wi-Fi Calling: DOMAIN-KEYWORD first, they cover t-mobile / ultramobile hosts
+DOMAIN-KEYWORD,t-mobile
+DOMAIN-KEYWORD,ultramobile
+DOMAIN-SUFFIX,epdg.epc.att.net
+DOMAIN-SUFFIX,epdg.epc.att-idns.net
+DOMAIN-SUFFIX,sentitlement2.mobile.att.net
+DOMAIN-SUFFIX,vvm.mobile.att.net
+DOMAIN-SUFFIX,depdg.epc.mnc260.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,epdg.epc.mnc240.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
 DOMAIN-SUFFIX,epdg.epc.mnc410.mcc310.pub.3gppnetwork.org
 DOMAIN-SUFFIX,epdg.epc.mnc280.mcc310.pub.3gppnetwork.org
 DOMAIN,wo.vzwwo.com
+IP-CIDR,107.122.31.0/32,no-resolve
+IP-CIDR,107.64.0.0/10,no-resolve
+IP-CIDR,206.29.177.36/32,no-resolve
+IP-CIDR,208.54.0.0/16,no-resolve
+IP-CIDR,66.94.0.0/19,no-resolve
 
-# Ultra Mobile / PayGo
+# US carriers & MVNO websites
+DOMAIN-SUFFIX,att.com
+DOMAIN-SUFFIX,boostinfinite.com
+DOMAIN-SUFFIX,boostmobile.com
+DOMAIN-SUFFIX,consumercellular.com
+DOMAIN-SUFFIX,cricketwireless.com
+DOMAIN-SUFFIX,freedompop.com
+DOMAIN-SUFFIX,genmobile.com
+DOMAIN-SUFFIX,googlefi.com
+DOMAIN-SUFFIX,h2owirelessnow.com
+DOMAIN-SUFFIX,hellohelium.com
+DOMAIN-SUFFIX,hellomobile.com
+DOMAIN-SUFFIX,metropcs.com
+DOMAIN-SUFFIX,mintmobile.com
+DOMAIN-SUFFIX,net10wireless.com
+DOMAIN-SUFFIX,optimum.com
+DOMAIN-SUFFIX,projectfi.com
+DOMAIN-SUFFIX,redpocket.com
+DOMAIN-SUFFIX,republicwireless.com
+DOMAIN-SUFFIX,simplemobile.com
+DOMAIN-SUFFIX,spectrum.com
+DOMAIN-SUFFIX,sprint.com
+DOMAIN-SUFFIX,straighttalk.com
+DOMAIN-SUFFIX,sublocsvc.hmprod.nova.xyz
+DOMAIN-SUFFIX,tello.com
+DOMAIN-SUFFIX,ting.com
+DOMAIN-SUFFIX,totalbyverizon.com
+DOMAIN-SUFFIX,tracfone.com
+DOMAIN-SUFFIX,twigby.com
+DOMAIN-SUFFIX,unrealmobile.com
+DOMAIN-SUFFIX,uscellular.com
+DOMAIN-SUFFIX,usmobile.com
+DOMAIN-SUFFIX,verizon.com
+DOMAIN-SUFFIX,visible.com
+DOMAIN-SUFFIX,wingalpha.com
+DOMAIN-SUFFIX,xfinitymobile.com
+DOMAIN-SUFFIX,zipwhip.com
+
+# SIM / eSIM vendors (own additions)
+DOMAIN-SUFFIX,goredpocket.com
+DOMAIN-SUFFIX,redpocketmobile.com
 DOMAIN-SUFFIX,ultra.me
-
-# Saily
 DOMAIN-SUFFIX,saily.com
-
-# Lycamobile
 DOMAIN-SUFFIX,lycamobile.com
 DOMAIN-SUFFIX,lycamobile.us
 DOMAIN-SUFFIX,lycamobile.co.uk
-
-# Other eSIM vendors
 DOMAIN-SUFFIX,airalo.com
 DOMAIN-SUFFIX,holafly.com
 DOMAIN-SUFFIX,getnomad.app

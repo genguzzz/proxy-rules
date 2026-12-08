@@ -7,7 +7,7 @@ Surge、Clash / Mihomo、Stash、Loon、Shadowrocket 都可以直接引用。
 
 | 规则 | 内容 | 建议策略 |
 | --- | --- | --- |
-| [rule/Carrier.list](rule/Carrier.list) | 美国 SIM / eSIM 运营商官网与 Wi-Fi Calling（ePDG）域名 | 住宅 IP 节点 |
+| [rule/Carrier.list](rule/Carrier.list) | 美国运营商 / MVNO 官网、SIM / eSIM 供应商、Wi-Fi Calling（ePDG / IMS）域名与 IP 段 | 住宅 IP 节点 |
 
 ## 使用
 
@@ -32,4 +32,13 @@ rules:
   - RULE-SET,carrier,运营商
 ```
 
-上游规则集已经覆盖的域名会从这里移除，避免重复维护。
+主流规则集（blackmatrix7、v2fly 等）已覆盖的域名不放这里。
+
+## 来源与许可
+
+`Carrier.list` 合并自以下列表（去重、剔除无关条目）后在本仓库自行维护，各文件头部注明了来源：
+
+- [itsCheney/StashConfig](https://github.com/itsCheney/StashConfig) `RuleSet/USCarrier.list`
+- [HenryChiao/the_clash_ruleset](https://github.com/HenryChiao/the_clash_ruleset) `wificalling-us.list`（GPL-3.0）
+
+本仓库以 [GPL-3.0](LICENSE) 发布。
